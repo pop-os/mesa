@@ -13,8 +13,17 @@ DEB_HOST_ARCH_OS   ?= $(shell dpkg-architecture -qDEB_HOST_ARCH_OS)
 DEB_HOST_ARCH_CPU  ?= $(shell dpkg-architecture -qDEB_HOST_ARCH_CPU)
 
 # for finding the correct llvm-config when meson doesn't know about it yet
-LLVM_VERSION = 22
+LLVM_VERSION = 20
 export PATH:=/usr/lib/llvm-$(LLVM_VERSION)/bin/:$(PATH)
+
+# Add bindgen 0.71 to path
+BINDGEN_VERSION = 0.71
+export PATH:=/usr/lib/bindgen-$(BINDGEN_VERSION)/bin/:$(PATH)
+
+# Add rustc 1.91 to path
+RUST_VERSION = 1.91
+export PATH:=/usr/lib/rust-$(RUST_VERSION)/bin/:$(PATH)
+
 
 export DEB_BUILD_MAINT_OPTIONS=optimize=-lto
 
